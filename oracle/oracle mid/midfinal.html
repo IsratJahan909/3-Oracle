@@ -1,0 +1,68 @@
+-- 1. Create a table with ID-based name (example: emp106588)
+CREATE TABLE emp106588 (
+    eid        NUMBER PRIMARY KEY,
+    ename      VARCHAR2(100),
+    salary     NUMBER(10,2),
+    hire_date  DATE,
+    address    VARCHAR2(200)
+);
+
+-- Sample INSERT statements
+INSERT INTO emp106588 VALUES (1, 'Alice', 15000, TO_DATE('2020-05-01', 'YYYY-MM-DD'), 'New York');
+INSERT INTO emp106588 VALUES (2, 'Andrew', 8000, TO_DATE('2021-06-10', 'YYYY-MM-DD'), 'Los Angeles');
+INSERT INTO emp106588 VALUES (3, 'Bob', 7000, TO_DATE('2019-03-15', 'YYYY-MM-DD'), 'Chicago');
+INSERT INTO emp106588 VALUES (4, 'Charlie', 12000, TO_DATE('2022-01-20', 'YYYY-MM-DD'), 'Houston');
+INSERT INTO emp106588 VALUES (5, 'Ava', 7000, TO_DATE('2023-02-11', 'YYYY-MM-DD'), 'Seattle');
+
+-- 2. Employee names starting with 'A'
+SELECT ename
+FROM emp106588
+WHERE ename LIKE 'A%';
+
+-- 3. Employees with salary equal to the minimum salary
+SELECT ename, salary
+FROM emp106588
+WHERE salary = (
+    SELECT MIN(salary)
+    FROM emp106588
+);
+
+-- 4. Departments with max salary > 12000 (Assume department_id column exists in employees)
+SELECT 
+  department_id, 
+  AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department_id
+HAVING MAX(salary) > 12000;
+
+-- 5. Create a view for employees in department 80 (Assume dept_name is in departments table)
+CREATE OR REPLACE VIEW emp_dept80_view AS
+SELECT e.first_name || ' ' || e.last_name AS ename,
+       d.department_name AS dept_name,
+       e.salary
+FROM employees e
+JOIN departments d ON e.department_id = d.department_id
+WHERE e.department_id = 80;
+
+-- 6. Show all data, modify commission_pct output
+SELECT employee_id,
+       first_name,
+       last_name,
+       salary,
+       NVL2(commission_pct, salary * 0.05, salary * 0.10) AS calculated_commission
+FROM employees;
+
+SELECT 
+    employee_id,
+    first_name,
+    last_name,
+    salary,
+    commission_pct,
+    NVL2(commission_pct, salary * 0.05, salary * 0.10) AS calculated_commission
+FROM employees;
+
+
+-- 7. Find region name = 'Asia' (Assume region info in regions table)
+SELECT *
+FROM regions
+WHERE region_name = 'Asia';
